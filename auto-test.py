@@ -343,10 +343,10 @@ def run_samples(command, file_path, samples, time_limit):
             print("Input:")
             print(input_data.rstrip())
             print()
-            print("Expected:")
+            print("Expected (期待される出力):")
             print(expected_output)
             print()
-            print("Actual:")
+            print("Actual (実際の出力):")
             print(actual_output.rstrip())
             print("-" * 50)
 
