@@ -18,6 +18,10 @@ EXE = "main.exe" if os.name == "nt" else "main"
 # ウォームアップ実行の制限時間（秒）
 WARMUP_TIME_LIMIT = 5.0
 
+# C++の規格（AtCoderに合わせる。未対応の古いg++ではCPP_STD_OLDを使う）
+CPP_STD = "-std=gnu++23"
+CPP_STD_OLD = "-std=c++20"
+
 # 対応言語（拡張子: 言語名, コンパイルコマンド, 実行コマンド）
 # {src}: ソースファイル, {exe}: 実行ファイル
 LANGUAGES = {
@@ -28,7 +32,7 @@ LANGUAGES = {
     },
     ".cpp": {
         "name": "C++",
-        "compile": ["g++", "-std=c++20", "-O2", "-o", "{exe}", "{src}"],
+        "compile": ["g++", CPP_STD, "-O2", "-o", "{exe}", "{src}"],
         "run": ["{exe}"]
     },
 }
@@ -154,6 +158,15 @@ def fill_command(command, src, work_dir):
         for arg in command
     ]
 
+# コンパイルコマンドの実行
+def run_compile(compile_command):
+    return subprocess.run(
+        compile_command,
+        capture_output = True,
+        encoding = "utf-8",
+        errors = "replace"
+    )
+
 # コンパイルして実行コマンドを返す（失敗時はNone）
 def build(file_path, work_dir):
     lang = LANGUAGES[Path(file_path).suffix]
@@ -173,12 +186,8 @@ def build(file_path, work_dir):
     # 削除しても良い
     print("コンパイル中...")
     
-    result = subprocess.run(
-        compile_command,
-        capture_output = True,
-        encoding = "utf-8",
-        errors = "replace"
-    )
+    result = run_compile(compile_command)
+
 
     # コンパイルエラー
     if result.returncode != 0:
