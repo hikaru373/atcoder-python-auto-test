@@ -128,7 +128,7 @@ class AutoTestCase(unittest.TestCase):
         self.assertIn("CE (Compile Error)", out)
         self.assertNotIn("注意", out) # 通常のCEではやり直さない
 
-    # <vector>を書き忘れるとAtCoderと同じくCEになる(gnu++23に非対応の場合)
+    # <vector>を書き忘れるとAtCoderと同じくCEになる(gnu++23に対応の場合)
     @unittest.skipUnless(shutil.which("g++"), "g++がありません")
     def test_cpp_no_vector(self):
         out = self.run_other("main.cpp", "#include <iostream>\nint main() { std::vector<int> a; }\n")
