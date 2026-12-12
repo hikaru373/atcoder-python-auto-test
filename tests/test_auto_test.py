@@ -126,6 +126,16 @@ class AutoTestCase(unittest.TestCase):
     def test_cpp_compile_error(self):
         out = self.run_other("main.cpp", "int main() { return x; }\n")
         self.assertIn("CE (Compile Error)", out)
+        self.assertNotIn("注意", out) # 通常のCEではやり直さない
+
+    # <vector>を書き忘れるとAtCoderと同じくCEになる(gnu++23に対応の場合)
+    @unittest.skipUnless(shutil.which("g++"), "g++がありません")
+    def test_cpp_no_vector(self):
+        out = self.run_other("main.cpp", "#include <iostream>\nint main() { std::vector<int> a; }\n")
+        if "注意" in out:
+            self.skipTest("g++がgnu++23に対応していません")
+        self.assertIn("CE (Compile Error)", out)
+        self.assertIn("vector", out)
 
     # 未対応の拡張子
     def test_unknown_extension(self):
