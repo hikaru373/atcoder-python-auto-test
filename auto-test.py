@@ -187,7 +187,11 @@ def build(file_path, work_dir):
     print("コンパイル中...")
     
     result = run_compile(compile_command)
-
+    # g++がC++23に未対応の場合
+    if result.returncode != 0 and CPP_STD in compile_command and CPP_STD in result.stderr:
+        print("注意: g++がC++23に対応していないため、C++20でコンパイルします。")
+        compile_command[compile_command.index(CPP_STD)] = CPP_STD_OLD
+        result = run_compile(compile_command)
 
     # コンパイルエラー
     if result.returncode != 0:
