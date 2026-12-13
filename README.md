@@ -1,6 +1,9 @@
 ## 注意
-**※対応言語：Python / C++** <br>
-**※誤差ありの問題には対応しておりません。今後実装予定です。**
+**※対応言語：Python / C++（ご要望があれば、今後追加していく予定です）** <br>
+**※以下の問題には対応しておりません。今後実装予定です。**
+- 誤差ありの問題（例：[ABC350 E](https://atcoder.jp/contests/abc350/tasks/abc350_e?lang=ja)）
+- 答えが複数ある問題（例：[ABC488 B](https://atcoder.jp/contests/abc488/tasks/abc488_b)）
+
 <br>
 
 # 目次
