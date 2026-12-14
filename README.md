@@ -121,7 +121,7 @@ atcoder-python-auto-test
 - **データベース**：なし
 - **インフラ**：ローカル環境
 - **バージョン管理**：Git / GitHub
-- **動作確認環境**：macOS 15.6
+- **動作確認環境**：Ubuntu / macOS / Windows、Python 3.9〜3.13（GitHub Actionsで自動テスト）
 
 ### 選定理由
 - **Python**：AtCoderで使用する言語として普段から利用しており、実行処理や入出力の比較を簡潔に実装できるため。
